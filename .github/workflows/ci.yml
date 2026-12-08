@@ -34,7 +34,7 @@ concurrency:
 jobs:
   validate:
     name: Typecheck, lint, unit
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Playwright 1.60 cannot install Chromium on ubuntu-latest (26.04)
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -118,7 +118,7 @@ jobs:
 
   e2e:
     name: E2E (Playwright)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Playwright 1.60 cannot install Chromium on ubuntu-latest (26.04)
     # Generous but bounded. The graph-view suite is ~2 min locally at 6
     # workers; a runner is slower and pays for two server boots on top.
     timeout-minutes: 30
